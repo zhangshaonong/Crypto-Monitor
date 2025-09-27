@@ -1,0 +1,244 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* カスタムスクロールバー */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1f2937;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #4b5563;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #6b7280;
+}
+
+/* カスタムアニメーション */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* カスタムコンポーネントスタイル */
+.card-hover {
+  @apply transition-all duration-300 hover:shadow-lg hover:shadow-blue-500/10 hover:border-blue-500/30;
+}
+
+.gradient-border {
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6, #06b6d4);
+  padding: 1px;
+  border-radius: 0.5rem;
+}
+
+.gradient-border > div {
+  background: #1f2937;
+  border-radius: calc(0.5rem - 1px);
+}
+
+.glass-effect {
+  @apply bg-gray-800/80 backdrop-blur-sm border border-gray-700/50;
+}
+
+.metric-card {
+  @apply bg-gray-800 border border-gray-700 rounded-lg p-6 card-hover;
+}
+
+.chart-container {
+  @apply bg-gray-800 border border-gray-700 rounded-lg p-6 card-hover;
+}
+
+.table-row {
+  @apply border-b border-gray-700 hover:bg-gray-800/50 transition-colors;
+}
+
+.button-primary {
+  @apply bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition-colors font-medium;
+}
+
+.button-secondary {
+  @apply bg-gray-700 hover:bg-gray-600 text-white px-4 py-2 rounded-lg transition-colors font-medium;
+}
+
+.input-field {
+  @apply bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-white placeholder-gray-400 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors;
+}
+
+.select-field {
+  @apply bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-white focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors;
+}
+
+/* リアルタイム更新インジケーター */
+.realtime-indicator {
+  @apply flex items-center space-x-2;
+}
+
+.realtime-dot {
+  @apply w-2 h-2 bg-green-400 rounded-full;
+  animation: pulse 2s infinite;
+}
+
+/* チャートのカスタムスタイル */
+.recharts-cartesian-grid-horizontal line,
+.recharts-cartesian-grid-vertical line {
+  stroke: #374151;
+}
+
+.recharts-text {
+  fill: #9ca3af;
+}
+
+.recharts-legend-item-text {
+  color: #d1d5db !important;
+}
+
+/* トレンドインジケーター */
+.trend-up {
+  @apply text-green-400;
+}
+
+.trend-down {
+  @apply text-red-400;
+}
+
+.trend-neutral {
+  @apply text-gray-400;
+}
+
+/* 取引所カラー */
+.exchange-binance {
+  @apply text-yellow-400;
+}
+
+.exchange-coinbase {
+  @apply text-blue-400;
+}
+
+.exchange-kraken {
+  @apply text-purple-400;
+}
+
+/* 取引サイドカラー */
+.side-buy {
+  @apply text-green-400;
+}
+
+.side-sell {
+  @apply text-red-400;
+}
+
+/* アニメーションクラス */
+.fade-in {
+  animation: fadeIn 0.5s ease-out;
+}
+
+.slide-in {
+  animation: slideIn 0.3s ease-out;
+}
+
+/* レスポンシブテーブル */
+@media (max-width: 768px) {
+  .table-responsive {
+    @apply text-sm;
+  }
+  
+  .table-responsive th,
+  .table-responsive td {
+    @apply px-2 py-3;
+  }
+}
+
+/* フォーカス状態の改善 */
+.focus-visible:focus {
+  @apply outline-none ring-2 ring-blue-500 ring-offset-2 ring-offset-gray-900;
+}
+
+/* ローディング状態 */
+.loading-skeleton {
+  @apply bg-gray-700 animate-pulse rounded;
+}
+
+/* カスタムトグルスイッチ */
+.toggle-switch {
+  @apply relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-gray-900;
+}
+
+.toggle-switch.enabled {
+  @apply bg-blue-600;
+}
+
+.toggle-switch.disabled {
+  @apply bg-gray-600;
+}
+
+.toggle-switch-thumb {
+  @apply inline-block h-4 w-4 transform rounded-full bg-white transition-transform;
+}
+
+.toggle-switch.enabled .toggle-switch-thumb {
+  @apply translate-x-6;
+}
+
+.toggle-switch.disabled .toggle-switch-thumb {
+  @apply translate-x-1;
+}
+
+:root {
+  --background: 222.2 84% 4.9%;
+  --foreground: 210 40% 98%;
+  --card: 222.2 84% 4.9%;
+  --card-foreground: 210 40% 98%;
+  --popover: 222.2 84% 4.9%;
+  --popover-foreground: 210 40% 98%;
+  --primary: 210 40% 98%;
+  --primary-foreground: 222.2 84% 4.9%;
+  --secondary: 217.2 32.6% 17.5%;
+  --secondary-foreground: 210 40% 98%;
+  --muted: 217.2 32.6% 17.5%;
+  --muted-foreground: 215 20.2% 65.1%;
+  --accent: 217.2 32.6% 17.5%;
+  --accent-foreground: 210 40% 98%;
+  --destructive: 0 62.8% 30.6%;
+  --destructive-foreground: 210 40% 98%;
+  --border: 217.2 32.6% 17.5%;
+  --input: 217.2 32.6% 17.5%;
+  --ring: 212.7 26.8% 83.9%;
+  --chart-1: 220 70% 50%;
+  --chart-2: 160 60% 45%;
+  --chart-3: 30 80% 55%;
+  --chart-4: 280 65% 60%;
+  --chart-5: 340 75% 55%;
+}
